@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Model Evaluation and NLP: CBT Exam</title>
+<meta name="claude:search" content="A computer-based test with 10 multiple choice questions on AI model evaluation and NLP for CBSE Class X Artificial Intelligence. Students answer one question at a time with a timer, a question palette and mark-for-review, then see a score and answer review. Similar to an online mock test.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f5f0;--card:#fff;--ink:#1d2433;--mute:#5f6878;--line:#d9d6cb;--accent:#1f4e9c;--accent-ink:#fff;--ok:#1b7a43;--bad:#b3261e;--mark:#b7791f;--sel:#e6eefb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171d;--card:#1d222b;--ink:#e8eaf0;--mute:#a1a9b8;--line:#343b48;--accent:#7aa5ee;--accent-ink:#0f1420;--ok:#5fcf8b;--bad:#ff8a80;--mark:#e8b04b;--sel:#22314d}}
+:root[data-theme="dark"]{--bg:#14171d;--card:#1d222b;--ink:#e8eaf0;--mute:#a1a9b8;--line:#343b48;--accent:#7aa5ee;--accent-ink:#0f1420;--ok:#5fcf8b;--bad:#ff8a80;--mark:#e8b04b;--sel:#22314d}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:16px}
+h1{font:600 1.5rem/1.3 Georgia,"Times New Roman",serif;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
+button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+button.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}
+input[type=text]{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:6px;width:100%;max-width:340px;background:var(--bg);color:var(--ink)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.timer{font:600 1.25rem/1 ui-monospace,Menlo,Consolas,monospace;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+.timer.low{color:var(--bad);border-color:var(--bad)}
+.layout{display:grid;grid-template-columns:1fr 230px;gap:16px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}}
+.q{font:1.15rem/1.6 Georgia,"Times New Roman",serif;margin:0 0 16px}
+.meta{color:var(--mute);font-size:.9rem;margin-bottom:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:6px;margin-bottom:10px;cursor:pointer}
+.opt input{margin-top:5px;accent-color:var(--accent)}
+.opt.on{background:var(--sel);border-color:var(--accent)}
+.opt.right{border-color:var(--ok);background:transparent;box-shadow:inset 4px 0 0 var(--ok)}
+.opt.wrong{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.nav .sp{flex:1}
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.pal button{padding:8px 0;font-weight:600;position:relative}
+.pal .ans{background:var(--ok);color:var(--accent-ink);border-color:var(--ok)}
+.pal .vis{border-color:var(--bad);color:var(--bad)}
+.pal .cur{outline:3px solid var(--accent);outline-offset:1px}
+.pal .mk::after{content:"";position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:var(--mark)}
+.key{font-size:.85rem;color:var(--mute);display:grid;gap:4px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.score{font:600 3rem/1 Georgia,serif;margin:8px 0}
+.stats{display:flex;gap:24px;flex-wrap:wrap;margin:12px 0 20px}
+.stats div{min-width:90px}.stats b{display:block;font-size:1.3rem}
+.rev{border-top:1px solid var(--line);padding:16px 0}
+.expl{color:var(--mute);font-size:.95rem;margin-top:8px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .card{max-width:420px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="start" class="card">
+  <h1>AI Model Evaluation and NLP</h1>
+  <p class="meta">CBSE Class X, Artificial Intelligence (417) · 10 questions · 10 minutes · 10 marks</p>
+  <ul>
+    <li>Each question has one correct answer and carries 1 mark. There is no negative marking.</li>
+    <li>Use the palette to jump between questions. Mark a question for review if you want to return to it.</li>
+    <li>The test submits itself when the timer reaches zero.</li>
+  </ul>
+  <p><label for="nm">Student name</label><br><input id="nm" type="text" autocomplete="name"></p>
+  <button class="pri" id="go">Start test</button>
+</section>
+
+<section id="exam" hidden>
+  <div class="top"><div><strong id="who"></strong><div class="meta" id="prog"></div></div><div class="timer" id="tm" role="timer" aria-label="Time left">10:00</div></div>
+  <div class="layout">
+    <div class="card">
+      <div class="meta" id="qn"></div>
+      <p class="q" id="qt"></p>
+      <div id="opts" role="radiogroup" aria-label="Answer choices"></div>
+      <div class="nav">
+        <button id="prev">Previous</button>
+        <button id="next">Save and next</button>
+        <button id="clr">Clear answer</button>
+        <button id="mk">Mark for review</button>
+      </div>
+    </div>
+    <aside class="card">
+      <strong>Question palette</strong>
+      <div class="pal" id="pal"></div>
+      <div class="key"><span><i style="background:var(--ok)"></i>Answered</span><span><i style="border:2px solid var(--bad)"></i>Seen, not answered</span><span><i style="border:1px solid var(--line)"></i>Not seen</span><span><i style="background:var(--mark);border-radius:50%"></i>Marked for review</span></div>
+      <p><button class="pri" id="sub" style="width:100%">Submit test</button></p>
+    </aside>
+  </div>
+</section>
+
+<section id="res" class="card" hidden>
+  <h1 id="rn"></h1>
+  <div class="score" id="sc"></div>
+  <div id="gr" class="meta"></div>
+  <div class="stats" id="st"></div>
+  <button id="again">Take the test again</button>
+  <h2 style="font:600 1.2rem Georgia,serif;margin-top:24px">Answer review</h2>
+  <div id="rv"></div>
+</section>
+
+</div>
+
+<div class="modal" id="cf" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="cft">
+    <h2 id="cft" style="margin:0 0 8px;font-size:1.15rem">Submit the test?</h2>
+    <p id="cfm"></p>
+    <div class="nav" style="margin-top:8px"><button id="no">Go back</button><span class="sp"></span><button class="pri" id="yes">Submit</button></div>
+  </div>
+</div>
+
+<script>
+const Q=[
+{q:"The data used to check how well a trained AI model performs is called:",o:["Training data","Testing data","Raw data","Metadata"],a:1,e:"A separate set of data, not used during training, is used to test the model."},
+{q:"In a confusion matrix, when the model predicts YES but the reality is NO, the case is called:",o:["True Positive","True Negative","False Positive","False Negative"],a:2,e:"The prediction is positive but wrong, so it is a False Positive."},
+{q:"Which of the following is the correct formula for Accuracy?",o:["TP / (TP + FP)","(TP + TN) / (TP + TN + FP + FN)","TP / (TP + FN)","FP / (FP + TN)"],a:1,e:"Accuracy is the share of all predictions that are correct."},
+{q:"Precision is calculated as:",o:["TP / (TP + FN)","TN / (TN + FP)","TP / (TP + FP)","(TP + TN) / Total"],a:2,e:"Precision is the fraction of positive predictions that are actually correct."},
+{q:"Recall takes into account which two parameters?",o:["TP and FP","TP and FN","TN and FP","TN and FN"],a:1,e:"Recall = TP / (TP + FN)."},
+{q:"F1 Score is the:",o:["Arithmetic mean of Precision and Recall","Harmonic mean of Precision and Recall","Sum of Precision and Recall","Product of Accuracy and Recall"],a:1,e:"F1 = 2 × (Precision × Recall) / (Precision + Recall)."},
+{q:"The process of removing affixes from words to get the root form, where the result may not be a meaningful word, is called:",o:["Lemmatization","Tokenisation","Stemming","Segmentation"],a:2,e:"Stemming chops word endings, so “studies” becomes “studi”."},
+{q:"Which of the following is NOT a step of Text Normalisation?",o:["Sentence segmentation","Tokenisation","Removing stopwords","Image resizing"],a:3,e:"Image resizing belongs to computer vision, not NLP."},
+{q:"The Bag of Words model represents a text by:",o:["The order of words","The grammar of sentences","The count of each word, ignoring order","The meaning of each sentence"],a:2,e:"Bag of Words keeps word counts and ignores order and grammar."},
+{q:"Which of the following is an example of stopwords?",o:["Elephant","Computer","Is, the, and","Happiness"],a:2,e:"Stopwords occur very often and carry little meaning."}
+];
+const N=Q.length,TOTAL=600;
+let ans,seen,mark,cur,left,tick,name;
+const $=id=>document.getElementById(id);
+const show=id=>["start","exam","res"].forEach(s=>$(s).hidden=s!==id);
+
+function start(){
+  name=$("nm").value.trim()||"Student";
+  ans=Array(N).fill(null);seen=Array(N).fill(false);mark=Array(N).fill(false);cur=0;left=TOTAL;
+  $("who").textContent=name;show("exam");render();
+  clearInterval(tick);tick=setInterval(()=>{left--;clock();if(left<=0){finish()}},1000);clock();
+}
+function clock(){
+  const m=Math.max(0,Math.floor(left/60)),s=Math.max(0,left%60);
+  const t=$("tm");t.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+  t.classList.toggle("low",left<=60);
+}
+function render(){
+  seen[cur]=true;const q=Q[cur];
+  $("qn").textContent="Question "+(cur+1)+" of "+N+" · 1 mark";
+  $("qt").textContent=q.q;
+  $("opts").innerHTML="";
+  q.o.forEach((t,i)=>{
+    const l=document.createElement("label");l.className="opt"+(ans[cur]===i?" on":"");
+    l.innerHTML='<input type="radio" name="o"><span></span>';
+    l.querySelector("span").textContent=String.fromCharCode(97+i)+") "+t;
+    const r=l.querySelector("input");r.checked=ans[cur]===i;
+    r.onchange=()=>{ans[cur]=i;render()};
+    $("opts").appendChild(l);
+  });
+  $("prev").disabled=cur===0;
+  $("next").textContent=cur===N-1?"Save":"Save and next";
+  $("mk").textContent=mark[cur]?"Remove review mark":"Mark for review";
+  const done=ans.filter(a=>a!==null).length;
+  $("prog").textContent=done+" of "+N+" answered";
+  const p=$("pal");p.innerHTML="";
+  for(let i=0;i<N;i++){
+    const b=document.createElement("button");b.textContent=i+1;
+    b.className=(ans[i]!==null?"ans":seen[i]?"vis":"")+(i===cur?" cur":"")+(mark[i]?" mk":"");
+    b.setAttribute("aria-label","Question "+(i+1)+(ans[i]!==null?", answered":""));
+    b.onclick=()=>{cur=i;render()};p.appendChild(b);
+  }
+}
+$("go").onclick=start;
+$("prev").onclick=()=>{if(cur>0){cur--;render()}};
+$("next").onclick=()=>{if(cur<N-1)cur++;render()};
+$("clr").onclick=()=>{ans[cur]=null;render()};
+$("mk").onclick=()=>{mark[cur]=!mark[cur];render()};
+$("sub").onclick=()=>{
+  const un=ans.filter(a=>a===null).length,mk=mark.filter(Boolean).length;
+  $("cfm").textContent="You have answered "+(N-un)+" of "+N+" questions. "+(un?un+" unanswered. ":"")+(mk?mk+" marked for review. ":"")+"You cannot change answers after submitting.";
+  $("cf").hidden=false;$("yes").focus();
+};
+$("no").onclick=()=>$("cf").hidden=true;
+$("yes").onclick=()=>{$("cf").hidden=true;finish()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("cf").hidden=true});
+
+function finish(){
+  clearInterval(tick);$("cf").hidden=true;
+  let c=0,w=0,u=0;ans.forEach((a,i)=>{if(a===null)u++;else if(a===Q[i].a)c++;else w++});
+  const pct=Math.round(c/N*100);
+  $("rn").textContent=name+", your result";
+  $("sc").textContent=c+" / "+N;
+  $("gr").textContent=pct+"% · "+(pct>=80?"Excellent work.":pct>=50?"Good effort. Review the questions you missed.":"Revise the chapter and try again.");
+  $("st").innerHTML='<div><b style="color:var(--ok)">'+c+'</b>Correct</div><div><b style="color:var(--bad)">'+w+'</b>Wrong</div><div><b>'+u+'</b>Unanswered</div><div><b>'+Math.floor((TOTAL-Math.max(left,0))/60)+" min "+((TOTAL-Math.max(left,0))%60)+' s</b>Time taken</div>';
+  const rv=$("rv");rv.innerHTML="";
+  Q.forEach((q,i)=>{
+    const d=document.createElement("div");d.className="rev";
+    const h=document.createElement("div");h.className="q";h.textContent=(i+1)+". "+q.q;d.appendChild(h);
+    q.o.forEach((t,j)=>{
+      const o=document.createElement("div");o.className="opt"+(j===q.a?" right":ans[i]===j?" wrong":"");
+      o.style.cursor="default";
+      o.textContent=String.fromCharCode(97+j)+") "+t+(j===q.a?"  (correct answer)":ans[i]===j?"  (your answer)":"");
+      d.appendChild(o);
+    });
+    const x=document.createElement("div");x.className="expl";x.textContent=(ans[i]===null?"Not answered. ":"")+q.e;d.appendChild(x);
+    rv.appendChild(d);
+  });
+  show("res");window.scrollTo(0,0);
+}
+$("again").onclick=()=>show("start");
+</script>
+</body>
+</html>
